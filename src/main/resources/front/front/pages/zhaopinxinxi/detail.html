@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>详情</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&display=swap"
+		 rel="stylesheet">
+		<link rel="shortcut icon" type="image/x-icon" href="../../assetsimages/x-icon/agricul.png">
+		<link rel="stylesheet" href="../../assets/css/relys/animate.css">
+		<link rel="stylesheet" href="../../assets/css/relys/bootstrap.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/all.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/icofont.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/lightcase.css">
+		<link rel="stylesheet" href="../../assets/css/relys/swiper.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/style.css">
+		<style type="text/css">
+			.shop-thumb {
+				height: 0;
+				padding-top: 100%;
+				position: relative;
+				overflow: hidden;
+			}
+			
+			.shop-thumb img {
+				width: 100%;
+				position: absolute;
+				top: 0;
+				object-fit: cover;
+				height: 100%;
+				left: 0;
+			}
+			.description img{
+				width: 100%;
+			}
+			
+			/* 优化按钮样式 */
+			.action-buttons {
+				display: flex;
+				gap: 15px;
+				margin-top: 20px;
+			}
+			
+			.btn-apply {
+				flex: 2;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				border: none;
+				padding: 12px 24px;
+				border-radius: 8px;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+			}
+			
+			.btn-apply:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+			}
+			
+			.btn-favorite {
+				flex: 1;
+				background: white;
+				color: #666;
+				border: 2px solid #e0e0e0;
+				padding: 12px 20px;
+				border-radius: 8px;
+				font-size: 14px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+			}
+			
+			.btn-favorite:hover {
+				border-color: #ff6b6b;
+				color: #ff6b6b;
+				background: #fff5f5;
+			}
+			
+			.btn-favorite.favorited {
+				background: #ff6b6b;
+				color: white;
+				border-color: #ff6b6b;
+			}
+			
+			.btn-favorite.favorited:hover {
+				background: #ff5252;
+				border-color: #ff5252;
+			}
+			
+			.favorite-icon {
+				font-size: 16px;
+			}
+			
+			/* 优化信息展示 */
+			.job-info {
+				background: #f8f9fa;
+				padding: 20px;
+				border-radius: 10px;
+				margin-bottom: 20px;
+			}
+			
+			.job-info h3 {
+				color: #333;
+				margin-bottom: 15px;
+				font-size: 24px;
+				font-weight: 700;
+			}
+			
+			.info-item {
+				display: flex;
+				margin-bottom: 12px;
+				align-items: center;
+			}
+			
+			.info-label {
+				font-weight: 600;
+				color: #555;
+				min-width: 100px;
+				margin-right: 10px;
+			}
+			
+			.info-value {
+				color: #333;
+				flex: 1;
+			}
+			
+			.salary-highlight {
+				color: #ff6b6b;
+				font-weight: 700;
+				font-size: 18px;
+			}
+			
+			.rating-section {
+				display: flex;
+				gap: 20px;
+				margin-top: 15px;
+				padding-top: 15px;
+				border-top: 1px solid #eee;
+			}
+			
+			.rating-item {
+				cursor: pointer;
+				padding: 8px 16px;
+				border-radius: 20px;
+				background: #f0f0f0;
+				transition: all 0.3s ease;
+				font-size: 14px;
+			}
+			
+			.rating-item:hover {
+				background: #e0e0e0;
+			}
+			
+			.thumbs-up:hover {
+				background: #e8f5e8;
+				color: #4caf50;
+			}
+			
+			.thumbs-down:hover {
+				background: #ffeaea;
+				color: #f44336;
+			}
+			.resume-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.resume-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resume-modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.resume-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.resume-modal-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 24px;
+}
+
+.resume-modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resume-modal-close:hover {
+    color: #333;
+}
+
+.resume-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resume-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.resume-item:hover {
+    border-color: #667eea;
+    background-color: #f8f9ff;
+    transform: translateX(5px);
+}
+
+.resume-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.resume-item-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.resume-item-category {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.resume-item-info {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.resume-item-info span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.resume-item-experience {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.experience-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.experience-text {
+    color: #777;
+}
+
+.no-resume {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.no-resume-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.no-resume-text {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.btn-create-resume {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-create-resume:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- Page Header Section Start Here -->
+			<section class="page-header bg_img padding-tb">
+				<div class="overlay"></div>
+				<div class="container">
+					<div class="page-header-content-area">
+						<h4 class="ph-title">招聘信息详情</h4>
+						<ul class="agri-ul">
+							<li><a href="../../index.html">首页</a></li>
+							<li><a class="active">招聘信息详情</a></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<!-- Page Header Section Ending Here -->
+			<!-- Shop Page Section start here -->
+			<section class="shop-single padding-tb">
+				<div class="container">
+					<div class="row justify-content-center">
+						<div class="col-lg-10 col-12 sticky-widget">
+							<div class="product-details">
+								<div class="row">
+									<div class="col-md-6 col-12">
+									    <div class="product-thumb">
+									        <div class="swiper-container gallery-top">
+									            <div class="swiper-wrapper">
+									                <div class="swiper-slide" v-for="(item, i) in swiperList" :key="i">
+									                    <div class="shop-item">
+									                        <div class="shop-thumb">
+									                            <img :src="item" alt="shop-single">
+									                        </div>
+									                    </div>
+									                </div>
+									            </div>
+									            <div class="shop-navigation d-flex flex-wrap">
+									                <div class="shop-nav shop-slider-prev"><i class="icofont-simple-left"></i></div>
+									                <div class="shop-nav shop-slider-next"><i class="icofont-simple-right"></i></div>
+									            </div>
+									        </div>
+									    </div>
+									</div>
+									<div class="col-md-6 col-12">
+										<div class="post-content" v-if="detail">
+											<div class="job-info">
+												<h3>{{detail.zhaopingangwei}}</h3>
+												
+												<div class="info-item">
+													<span class="info-label">企业名称：</span>
+													<span class="info-value">{{detail.qiyemingcheng}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">负责人：</span>
+													<span class="info-value">{{detail.fuzeren}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">联系电话：</span>
+													<span class="info-value">{{detail.lianxidianhua}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">招聘人数：</span>
+													<span class="info-value salary-highlight">{{detail.zhaopinrenshu}}人</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">岗位类别：</span>
+													<span class="info-value">{{detail.gangweileibie}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">学历要求：</span>
+													<span class="info-value">{{detail.xueli}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">岗位要求：</span>
+													<span class="info-value">{{detail.gangweiyaoqiu}}</span>
+												</div>
+												
+												<div class="rating-section">
+													<span class="rating-item thumbs-up" @click="onThumbsUp(1)">
+														👍 {{detail.thumbsupnum}}
+													</span>
+													<span class="rating-item thumbs-down" @click="onThumbsUp(2)">
+														👎 {{detail.crazilynum}}
+													</span>
+												</div>
+											</div>
+
+											<div class="action-buttons">
+												<button class="btn-apply" @click="onCrossTap('yingpinxinxi')" v-if="buttons.includes('应聘')">
+													📝 立即应聘
+												</button>
+												
+												<button class="btn-favorite" :class="{ favorited: isFavorited }" @click="toggleFavorite">
+													<span class="favorite-icon">{{ isFavorited ? '❤️' : '🤍' }}</span>
+													{{ isFavorited ? '已收藏' : '收藏' }}
+												</button>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="review">
+								<ul class="agri-ul review-nav">
+									<li class="desc active" data-target="description-show">详情</li>							
+									<li :class="['rev', !hsdetail?'active':'']" data-target="review-content-show">评论 {{comments.length}}</li>
+								</ul>
+								<div :class="['review-content', hsdetail?'description-show':'review-content-show']">
+									<div class="description" v-html="detail && detail.gongzuozhize ? detail.gongzuozhize : '暂无详细描述'"></div>
+									<div class="review-showing">
+									    <ul class="agri-ul content">
+									        <li v-for="(item, i) in comments" :key="i">
+									            <div class="post-thumb">
+									                <img src="../../assets/images/author.jpg" alt="shop">
+									            </div>
+									            <div class="post-content">
+									                <div class="entry-meta">
+									                    <div class="posted-on">
+									                        <a>******</a>
+									                    </div>
+									                </div>
+									                <div class="entry-content">
+									                    <p>{{item.content}}</p>
+									                </div>
+									            </div>
+									        </li>
+									    </ul>
+									    <div class="client-review">
+									        <div class="review-form">
+									            <div class="review-title">
+									                <h5>您的评论</h5>
+									            </div>
+									            <form @submit.prevent="onCommentTap" class="row">
+									                <div class="col-md-12 col-12">
+									                    <textarea v-model="comment" rows="8" placeholder="请填写评论"></textarea>
+									                </div>
+									                <div class="col-12">
+									                    <button class="defult-btn" type="submit">提交</button>
+									                </div>
+									            </form>
+									        </div>
+									    </div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			
+			<!-- 简历选择对话框 -->
+			<div class="resume-modal" :class="{ show: showResumeModal }" @click.self="closeResumeModal">
+				<div class="resume-modal-content">
+					<div class="resume-modal-header">
+						<h2>📋 选择简历</h2>
+						<button class="resume-modal-close" @click="closeResumeModal">×</button>
+					</div>
+					
+					<div v-if="resumeList.length > 0">
+						<ul class="resume-list">
+							<li v-for="resume in resumeList" :key="resume.id" class="resume-item" @click="selectResume(resume)">
+								<div class="resume-item-header">
+									<div class="resume-item-name">{{ resume.xingming }}</div>
+									<div class="resume-item-category">{{ resume.gangweileibie || '未指定岗位' }}</div>
+								</div>
+								<div class="resume-item-info">
+									<span>👤 {{ resume.xingbie }}</span>
+									<span>🎓 {{ resume.xueli }}</span>
+									<span>📞 {{ resume.dianhua }}</span>
+								</div>
+								<div class="resume-item-experience" v-if="resume.gongzuojingli">
+									<span class="experience-label">💼 工作经历：</span>
+									<span class="experience-text">{{ resume.gongzuojingli.substring(0, 50) }}{{ resume.gongzuojingli.length > 50 ? '...' : '' }}</span>
+								</div>
+							</li>
+						</ul>
+					</div>
+					
+					<div v-else class="no-resume">
+						<div class="no-resume-icon">📄</div>
+						<div class="no-resume-text">您还没有创建简历</div>
+						<button class="btn-create-resume" @click="goToCreateResume">立即创建简历</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="../../assets/js/relys/jquery.js"></script>
+		<script src="../../assets/js/relys/fontawesome.min.js"></script>
+		<script src="../../assets/js/relys/waypoints.min.js"></script>
+		<script src="../../assets/js/relys/bootstrap.min.js"></script>
+		<script src="../../assets/js/relys/wow.min.js"></script>
+		<script src="../../assets/js/relys/jquery.countdown.min.js"></script>
+		<script src="../../assets/js/relys/jquery.counterup.min.js"></script>
+		<script src="../../assets/js/relys/isotope.pkgd.min.js"></script>
+		<script src="../../assets/js/relys/lightcase.js"></script>
+		<script src="../../assets/js/relys/vue.js"></script>
+		<script src="../../assets/js/api/api.js"></script>
+		<script src="../../assets/js/api/tplist.js"></script>
+		<script src="../../assets/js/api/shop-cart.js"></script>
+		<script src="../../assets/js/api/defaultuser.js"></script>
+		<script src="../../assets/js/relys/utils.js"></script>
+		<div id="script"></div>
+	</body>
+	<script type="text/javascript">
+			var app = new Vue({
+				el: "#app",
+				data: {
+					id: "",
+					buynum: 1,
+					detail: null,
+					swiperList: [],
+					curImg: '',
+					hsdetail: false,
+					comments: [],
+					comment: "",
+					buttons: [],
+					isFavorited: false,
+					showResumeModal: false,
+					resumeList: [],
+					selectedResume: null,
+				},
+				async created() {
+					var frontmenus = JSON.parse(localStorage.getItem("daohangmenus"))
+					if(typeof frontmenus == "object"){
+						frontmenus.forEach(item => {
+							if(item.menutable == "zhaopinxinxi"){
+								this.buttons = item.buttons
+							}
+						})
+					}
+					var id = getParam('id')
+					this.id = id
+					
+					this.hsdetail = true
+
+					await this.getDetail(id)
+					this.getComments()
+					await this.checkFavoriteStatus()
+					var scripts = [
+						"../../assets/js/relys/swiper.min.js",
+						"../../assets/js/relys/functions.js"
+					]
+					setTimeout(() => {
+						scripts.forEach(ele => {
+							var new_element=document.createElement("script");
+							new_element.setAttribute("type","text/javascript");
+							new_element.setAttribute("src",ele);// 在这里引入了a.js
+							$('#script').append(new_element);
+						})
+					}, 500)
+				},
+				methods: {
+					download(file){
+					  window.open(file)
+					},
+					buynumDec(){
+						if(this.buynum!=1){
+							this.buynum--
+						}
+					},
+					buynumInc(){
+						this.buynum++
+					},
+					getSession(){
+						return new Promise((resolve) => {
+							var tablename = localStorage.getItem("sessionTable")
+							session(`${tablename}`, (data) => {
+								if(data&&data.code==0){
+									resolve(data.data)
+								}
+							})
+						})
+					},
+					addCart(){
+						var _this = this;
+						console.log(localStorage.getItem(`cart${this.detail.id}`));
+						if (localStorage.getItem(`cart${this.detail.id}`)) {
+							alert('该商品已添加到购物车')
+							return
+						}
+						cartSave({
+							tablename: 'zhaopinxinxi',
+							goodid: this.detail.id,
+							goodname: this.detail.zhaopingangwei,
+							picture: this.swiperList[0],
+							buynumber: this.buynum,
+							price: this.detail.price,
+							discountprice: this.detail.price
+						}, function(res) {
+							localStorage.setItem(`cart${_this.detail.id}`, true);
+							alert('添加到购物车成功')
+						});
+					},
+					onBuyTap() {
+						let orderGoods = [];
+						// 跳转到下单页面,需要购买的数据保存在缓存
+						localStorage.setItem('orderGoods', JSON.stringify([{
+							tablename: 'zhaopinxinxi',
+							goodid: this.detail.id,
+							goodname: this.detail.zhaopingangwei,
+							picture: this.swiperList[0],
+							buynumber: this.buynum,
+							price: this.detail.price,
+							discountprice: this.detail.price
+						}]))
+						// 跳转到支付页面
+						window.location.href = '../order/confirm-order.html';
+					},
+					
+					getDetail(id){
+						return new Promise((resolve) => {
+							goodsInfo('zhaopinxinxi',id, (res) => {
+								this.detail = res.data
+								this.$nextTick(() => {
+									
+									this.swiperList = []
+									var arr = this.detail.tupian.split(',')
+									arr.forEach(item => {
+										// 去除文件名部分，构建完整URL
+										let fileName = item.split('|')[0].trim()
+										let fullUrl = fileName.startsWith('http') ? fileName : baseurl + 'upload/' + fileName
+										this.swiperList.push(fullUrl)
+									})
+									this.curImg = this.swiperList[0]
+									resolve(res)
+								})
+							})
+						})
+					},
+					async onCrossTap(tablename){
+						// 检查用户是否登录
+						var user = await this.getSession()
+						if (!user) {
+							alert('请先登录')
+							window.location.href = '../login/login.html'
+							return
+						}
+						
+						// 获取用户的简历列表
+						await this.getResumeList(user.yonghuming)
+						
+						// 显示简历选择对话框
+						this.showResumeModal = true
+					},
+					
+					// 获取简历列表
+					getResumeList(yonghuming) {
+						return new Promise((resolve) => {
+							http(`qiuzhizhexinxi/list?yonghuming=${yonghuming}`, 'get', {}, (res) => {
+								if (res && res.code === 0) {
+									this.resumeList = res.data.list || []
+								} else {
+									this.resumeList = []
+								}
+								resolve()
+							})
+						})
+					},
+					
+					// 关闭对话框
+					closeResumeModal() {
+						this.showResumeModal = false
+					},
+					
+					// 选择简历
+					selectResume(resume) {
+						this.selectedResume = resume
+						// 将选中的简历信息和职位信息一起保存
+						localStorage.setItem("crossObj", JSON.stringify(this.detail))
+						localStorage.setItem("selectedResume", JSON.stringify(resume))
+						// 跳转到应聘页面
+						window.location.href = `../yingpinxinxi/add.html?tablename=zhaopinxinxi&resumeId=${resume.id}`
+					},
+					
+					// 跳转到创建简历页面
+					goToCreateResume() {
+						window.location.href = '../qiuzhizhexinxi/add.html'
+					},
+					async checkFavoriteStatus() {
+						// 从后端数据库检查收藏状态
+						try {
+							var user = await this.getSession()
+							if (!user || !this.detail) return
+
+							// 调用后端API检查收藏状态
+							storeUpList('zhaopinxinxi', user.id, (res) => {
+								if (res && res.code === 0 && res.data.list.length > 0) {
+									// 检查是否收藏了当前职位
+									const favoriteRecord = res.data.list.find(item => item.refid == this.detail.id);
+									this.isFavorited = !!favoriteRecord;
+									
+									// 同步到本地存储
+									const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+									if (this.isFavorited) {
+										localStorage.setItem(favoriteKey, 'true')
+									} else {
+										localStorage.removeItem(favoriteKey)
+									}
+								} else {
+									this.isFavorited = false;
+									// 清理本地存储
+									const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+									localStorage.removeItem(favoriteKey)
+								}
+							});
+						} catch (error) {
+							console.log('检查收藏状态失败:', error)
+							// 降级到本地存储检查
+							const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+							this.isFavorited = localStorage.getItem(favoriteKey) === 'true'
+						}
+					},
+					
+					async toggleFavorite() {
+						try {
+							var user = await this.getSession()
+							if (!user) {
+								alert("请先登录")
+								return
+							}
+
+							if (this.isFavorited) {
+								// 取消收藏
+								this.removeFavorite(user)
+							} else {
+								// 添加收藏
+								this.addFavorite(user)
+							}
+						} catch (error) {
+							console.error('收藏操作失败:', error)
+							alert("操作失败，请稍后重试")
+						}
+					},
+					
+					addFavorite(user) {
+						var data = {
+							refid: this.detail.id,
+							tablename: "zhaopinxinxi",
+							userid: user.id,
+							name: this.detail.zhaopingangwei,
+							picture: this.detail.tupian
+						}
+						
+						storeUpAdd("zhaopinxinxi", data, (res) => {
+							if (res && res.code == 0) {
+								this.isFavorited = true
+								// 保存到本地存储
+								const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+								localStorage.setItem(favoriteKey, 'true')
+								alert("收藏成功")
+							} else {
+								alert("收藏失败，请稍后重试")
+							}
+						})
+					},
+					
+					removeFavorite(user) {
+						// 调用后端删除收藏
+						storeUpList('zhaopinxinxi', user.id, (res) => {
+							if (res && res.code === 0 && res.data.list.length > 0) {
+								// 找到对应的收藏记录
+								const favoriteRecord = res.data.list.find(item => item.refid == this.detail.id);
+								if (favoriteRecord) {
+									// 删除收藏记录
+									storeUpDel([favoriteRecord.id], (deleteRes) => {
+										if (deleteRes && deleteRes.code === 0) {
+											// 更新前端状态
+											this.isFavorited = false
+											const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+											localStorage.removeItem(favoriteKey)
+											alert("取消收藏成功")
+										} else {
+											alert("取消收藏失败，请稍后重试")
+										}
+									});
+								} else {
+									// 本地有标记但数据库没有记录，直接更新本地状态
+									this.isFavorited = false
+									const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+									localStorage.removeItem(favoriteKey)
+									alert("取消收藏成功")
+								}
+							} else {
+								// 没有收藏记录，直接更新本地状态
+								this.isFavorited = false
+								const favoriteKey = `favorite_${user.id}_${this.detail.id}`
+								localStorage.removeItem(favoriteKey)
+								alert("取消收藏成功")
+							}
+						});
+					},
+					onThumbsUp(type){
+						thumbsUp("zhaopinxinxi", this.detail.id, type, (res) => {
+							if(res&&res.code==0){
+								if(type==1){
+									alert("点赞成功")
+									this.getDetail(this.id)
+								}else{
+									alert("踩成功")
+									this.getDetail(this.id)
+								}
+							}
+						})
+					},
+					getComments(){
+						commentList("zhaopinxinxi", this.detail.id, (res) => {
+							if(res&&res.code==0){
+								this.comments = res.data.list
+							}
+						})
+					},
+
+					async onCommentTap(){
+						var user = await this.getSession()
+						if(user){
+							var data = {
+								refid: this.detail.id,
+								content: this.comment,
+								userid: user.id 
+							}
+							addComment("zhaopinxinxi", data, (res) => {
+								if(res&&res.code==0){
+									alert("评论成功")
+									this.getComments()
+								}
+							})
+						}else{
+							alert("评论失败")
+						}
+					},
+				}
+			})
+	</script>
+</html>

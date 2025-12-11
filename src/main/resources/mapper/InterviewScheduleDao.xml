@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dao.InterviewScheduleDao">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.entity.InterviewScheduleEntity">
+        <id column="id" property="id" />
+        <result column="yonghuming" property="yonghuming" />
+        <result column="qiyebianhao" property="qiyebianhao" />
+        <result column="job_title" property="jobTitle" />
+        <result column="interview_type" property="interviewType" />
+        <result column="interview_date" property="interviewDate" />
+        <result column="interview_location" property="interviewLocation" />
+        <result column="interviewer" property="interviewer" />
+        <result column="contact_phone" property="contactPhone" />
+        <result column="interview_notes" property="interviewNotes" />
+        <result column="status" property="status" />
+        <result column="result" property="result" />
+        <result column="feedback" property="feedback" />
+        <result column="addtime" property="addtime" />
+        <result column="updatetime" property="updatetime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, yonghuming, qiyebianhao, job_title, interview_type, interview_date, interview_location, interviewer, contact_phone, interview_notes, status, result, feedback, addtime, updatetime
+    </sql>
+
+    <select id="selectListVO"
+    	resultType="com.entity.vo.InterviewScheduleVO" >
+    	SELECT * FROM interview_schedules 
+    	<where> 1=1 ${ew.sqlSegment}</where>
+    </select>
+    
+    <select id="selectVO"
+    	resultType="com.entity.vo.InterviewScheduleVO" >
+    	SELECT  interview_schedules.* FROM interview_schedules  
+    	<where> 1=1 ${ew.sqlSegment}</where>
+    	limit 1
+    </select>
+
+    <select id="selectListView"
+    	resultType="com.entity.view.InterviewScheduleView" >
+
+    	SELECT  interview_schedules.id,interview_schedules.yonghuming,interview_schedules.qiyebianhao,interview_schedules.job_title,interview_schedules.interview_type,interview_schedules.interview_date,interview_schedules.interview_location,interview_schedules.interviewer,interview_schedules.contact_phone,interview_schedules.interview_notes,interview_schedules.status,interview_schedules.result,interview_schedules.feedback,interview_schedules.addtime,interview_schedules.updatetime FROM interview_schedules 
+    	<where> 1=1 ${ew.sqlSegment}</where>
+    </select>
+    
+    <select id="selectView"
+    	resultType="com.entity.view.InterviewScheduleView" >
+    	SELECT * FROM interview_schedules  
+    	<where> 1=1 ${ew.sqlSegment}</where>
+    	limit 1
+    </select>
+
+</mapper>
+
+
+

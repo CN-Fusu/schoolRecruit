@@ -1,0 +1,586 @@
+<!doctype html>
+<html class="no-js" lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="x-ua-compatible" content="ie=edge">
+		<title>boo02</title>
+		<meta name="description" content="">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="shortcut icon" type="image/x-icon" href="../../assetsimages/x-icon/agricul.png">
+		<link rel="stylesheet" href="../../assets/css/relys/animate.css">
+		<link rel="stylesheet" href="../../assets/css/relys/bootstrap.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/all.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/icofont.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/lightcase.css">
+		<link rel="stylesheet" href="../../assets/css/relys/swiper.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/style.css">
+		<link rel="stylesheet" href="http://code.jquery.com/ui/1.10.4/themes/smoothness/jquery-ui.css">
+		<link rel="stylesheet" href="../../layui/css/layui.css">
+		<style type="text/css">
+			.layui-form-label{
+				width: 100px;
+			}
+			
+			/* 文件预览样式 */
+			.file-preview {
+				margin-top: 10px;
+				border: 1px solid #e6e6e6;
+				border-radius: 4px;
+				padding: 15px;
+				background-color: #fafafa;
+			}
+			
+			.file-info {
+				display: flex;
+				align-items: center;
+			}
+			
+			.file-icon {
+				margin-right: 15px;
+				font-size: 32px;
+			}
+			
+			.file-icon .pdf-icon {
+				color: #d32f2f;
+			}
+			
+			.file-icon .doc-icon {
+				color: #1976d2;
+			}
+			
+			.file-icon .txt-icon {
+				color: #388e3c;
+			}
+			
+			.file-icon .default-icon {
+				color: #757575;
+			}
+			
+			.file-details {
+				flex: 1;
+			}
+			
+			.file-name {
+				font-weight: 600;
+				color: #333;
+				margin-bottom: 8px;
+				word-break: break-all;
+			}
+			
+			.file-actions {
+				display: flex;
+				gap: 10px;
+			}
+			
+			.preview-btn, .download-btn {
+				color: #1890ff;
+				text-decoration: none;
+				font-size: 12px;
+				padding: 4px 8px;
+				border-radius: 3px;
+				transition: background-color 0.3s;
+			}
+			
+			.preview-btn:hover, .download-btn:hover {
+				background-color: #e6f7ff;
+				text-decoration: none;
+			}
+			
+			.delete-btn {
+				background: none;
+				border: none;
+				color: #ff4d4f;
+				font-size: 12px;
+				padding: 4px 8px;
+				border-radius: 3px;
+				cursor: pointer;
+				transition: background-color 0.3s;
+			}
+			
+			.delete-btn:hover {
+				background-color: #fff2f0;
+			}
+			
+			.upload-tips {
+				margin-top: 10px;
+				font-size: 12px;
+				color: #999;
+			}
+			
+			.upload-tips p {
+				margin: 2px 0;
+			}
+			.form-box{
+				padding-top: 90px;
+				padding-bottom: 20px;
+				width: 100%;
+				background-color: #f8f8f8;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			.form-box .form-content{
+				width: 50%;
+				height: auto;
+				background: #FFF;
+				padding: 40px 10%;
+				position: relative;
+			}
+			.form-box .form-content .close-btn{
+				position: absolute;
+				width: auto!important;
+				padding: 10px;
+				background: #CCCCCC!important;
+				color: #444;
+				top: 40px;
+				right: 10%;
+			}
+			.form-box .form-content .close-btn:hover{
+				width: auto!important;
+				padding: 10px;
+				background: #CCCCCC!important;
+			}
+			.form-box .form-content h3{
+				width: 100%;
+				text-align: center;
+				margin-bottom: 40px;
+			}
+			.form-box .form-content .input-item{
+				margin-bottom: 20px;
+				display: flex;
+			}
+			.form-box .form-content .input-item input{
+				height: 50px;
+				line-height: 50px;
+				flex: 1;
+			}
+			.form-box .form-content .input-item .input-name{
+				padding: 0;
+				width: 100px;
+				height: 50px;
+				line-height: 50px;
+			}
+			.form-box .form-content .input-item img{
+				width: 150px;
+				height: 150px;
+				border-radius: 10px;
+				margin-left: 20px;
+				object-fit: cover;
+			}
+			.form-box .form-content button{
+				background: #FE4847;
+				color: #fff;
+				border: 0;
+				width: 100%;
+			}
+			.form-box .form-content button:hover {
+			    background: #292929;
+			    color: #fff;
+			}
+			.layui-upload-img{
+			    width: 100px;
+			    height: 100px;
+			    object-fit: cover;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<div class="form-box layui-form" lay-filter="layform">
+				<div class="form-control form-content">
+					<h3>求职者信息填写</h3>
+					<div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">用户名</label>
+							<div class="layui-input-block">
+							  <input v-model="detail.yonghuming" type="text" name="title" lay-verify="title" autocomplete="off" placeholder="请输入用户名" class="layui-input">
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">姓名</label>
+							<div class="layui-input-block">
+							  <input v-model="detail.xingming" type="text" name="title" lay-verify="title" autocomplete="off" placeholder="请输入姓名" class="layui-input">
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">性别</label>
+							<div class="layui-input-block">
+							  <input v-model="detail.xingbie" type="text" name="title" lay-verify="title" autocomplete="off" placeholder="请输入性别" class="layui-input">
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">电话</label>
+							<div class="layui-input-block">
+							  <input v-model="detail.dianhua" type="text" name="title" lay-verify="title" autocomplete="off" placeholder="请输入电话" class="layui-input">
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">照片</label>
+							<div class="layui-input-block">
+								<button type="button" class="layui-btn" id="zhaopianupload-img" v-if="!detail.zhaopian">上传图片</button>
+								<div class="layui-upload-list" v-if="detail.zhaopian">
+									<img class="layui-upload-img" id="zhaopianimg-temp" :src="detail.zhaopian?detail.zhaopian.split(',')[0]:''">
+									<p id="demoText"></p>
+								</div>
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">请选择学历</label>
+							<div class="layui-input-block">
+								<select id="xueli" name="interest" lay-filter="xueli">
+									<option :value="item" v-for="(item,index) in xueliOptions">{{item}}</option>
+								</select>
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">请选择岗位类别</label>
+							<div class="layui-input-block">
+								<select id="gangweileibie" name="interest" lay-filter="gangweileibie">
+									<option :value="item" v-for="(item,index) in gangweileibieOptions">{{item}}</option>
+								</select>
+							</div>
+						</div>
+						<div class="layui-form-item">
+							<label class="layui-form-label">简历</label>
+							<div class="layui-input-block">
+								<button type="button" class="layui-btn" id="jianliupload-file">上传文件</button>
+								<div class="file-preview" v-if="detail.jianli">
+									<div class="file-info">
+										<div class="file-icon">
+											<i :class="getFileIcon(detail.jianli)"></i>
+										</div>
+										<div class="file-details">
+											<div class="file-name">{{getFileName(detail.jianli)}}</div>
+											<div class="file-actions">
+												<a :href="detail.jianli" target="_blank" class="preview-btn">
+													<i class="layui-icon layui-icon-eye"></i> 预览
+												</a>
+												<a :href="detail.jianli" download class="download-btn">
+													<i class="layui-icon layui-icon-download-circle"></i> 下载
+												</a>
+												<button type="button" class="delete-btn" @click="deleteFile()">
+													<i class="layui-icon layui-icon-delete"></i> 删除
+												</button>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="upload-tips">
+									<p>支持格式：PDF、DOC、DOCX、TXT、RTF</p>
+									<p>文件大小不超过10MB</p>
+								</div>
+							</div>
+						</div>
+						<div class="layui-form-item layui-form-text">
+						    <label class="layui-form-label">工作经历</label>
+						    <div class="layui-input-block">
+						      <textarea v-model="detail.gongzuojingli" placeholder="请输入工作经历" class="layui-textarea"></textarea>
+						    </div>
+						</div>
+						<div class="layui-form-item layui-form-text">
+						    <label class="layui-form-label">个人基本情况</label>
+						    <div class="layui-input-block">
+						      <textarea id="text-editor"  style="display: none;"></textarea>
+						    </div>
+						</div>
+					</div>
+					<button style="margin-bottom: 20px;" type="button" id="btn-confirm" class="btn btn-default">确定编辑</button>
+					<button style="margin-bottom: 20px;" type="button" class="btn btn-default" @click="onConfirmTap">提交</button>
+				</div>
+			</div>
+		</div>
+		<script src="../../assets/js/relys/jquery.js"></script>
+		<script src="../../assets/js/relys/vue.min.js"></script>
+		<script src="../../assets/js/api/api.js"></script>
+		<script src="../../assets/js/api/tplist.js"></script>
+		<script src="../../assets/js/api/defaultuser.js"></script>
+		<script src="../../assets/js/relys/utils.js"></script>
+		<script src="../../assets/js/relys/storage.js"></script>
+		<script src="../../layui/layui.js"></script>
+		<div id="script"></div>
+		<script type="text/javascript">
+			var app = new Vue({
+				el: "#app",
+				data: {
+					crosstable: "",
+					crosstableobj: {},
+					detail: {
+						yonghuming: "",
+						xingming: "",
+						xingbie: "",
+						dianhua: "",
+						zhaopian: "",
+						xueli: "",
+						gangweileibie: "",
+						jianli: "",
+						gongzuojingli: "",
+						gerenjibenqingkuang: "",
+						thumbsupnum: "",
+						crazilynum: "",
+					},
+					xueliOptions: [],
+					gangweileibieOptions: [],
+				},
+				computed: {
+				},
+				updated() {
+					layui.form.render('select','layform');
+					layui.form.render('select','layform');
+				},
+				async created() {
+					var id = getParam('id')
+					var tablename = getParam('tablename')
+					this.crosstable = tablename
+					if(tablename){
+						var cross = JSON.parse(localStorage.getItem("crossObj"))
+						this.crosstableobj = cross
+						for(var key in cross){
+							if("yonghuming" == key){
+								this.detail[key] = cross[key]
+							}
+							if("xingming" == key){
+								this.detail[key] = cross[key]
+							}
+							if("xingbie" == key){
+								this.detail[key] = cross[key]
+							}
+							if("dianhua" == key){
+								this.detail[key] = cross[key]
+							}
+							if("zhaopian" == key){
+								this.detail[key] = cross[key]
+							}
+							if("xueli" == key){
+								this.detail[key] = cross[key]
+							}
+							if("gangweileibie" == key){
+								this.detail[key] = cross[key]
+							}
+							if("jianli" == key){
+								this.detail[key] = cross[key]
+							}
+							if("gongzuojingli" == key){
+								this.detail[key] = cross[key]
+							}
+							if("gerenjibenqingkuang" == key){
+								this.detail[key] = cross[key]
+							}
+							if("thumbsupnum" == key){
+								this.detail[key] = cross[key]
+							}
+							if("crazilynum" == key){
+								this.detail[key] = cross[key]
+							}
+						}
+					}else if(id){
+						await this.getDetail(id, tablename)
+					}
+					
+					// 获取用户信息
+					var user = localStorage.getItem("sessionTable")
+					session(`${user}`, (data)=>{
+						if (data && data.code === 0) {
+							var json = data.data;
+							this.detail.yonghuming = json.yonghuming
+							this.detail.xingming = json.xingming
+							this.detail.xingbie = json.xingbie
+							this.detail.dianhua = json.dianhua
+						}
+					})
+
+					getOption("education_info", "xueli", (data) => {
+						if (data && data.code === 0) {
+							this.xueliOptions = data.data;
+							this.detail.xueli = data.data[0]
+						}
+					})   
+
+					getOption("job_categories", "gangweileibie", (data) => {
+						if (data && data.code === 0) {
+							this.gangweileibieOptions = data.data;
+							this.detail.gangweileibie = data.data[0]
+						}
+					})   
+
+				},
+				methods: {
+					onPageTap(url) {
+						window.location.href = url
+					},
+					// 获取文件图标
+					getFileIcon(fileUrl) {
+						if (!fileUrl) return 'layui-icon layui-icon-file default-icon';
+						
+						const fileName = fileUrl.toLowerCase();
+						if (fileName.includes('.pdf')) {
+							return 'layui-icon layui-icon-file pdf-icon';
+						} else if (fileName.includes('.doc') || fileName.includes('.docx')) {
+							return 'layui-icon layui-icon-file doc-icon';
+						} else if (fileName.includes('.txt') || fileName.includes('.rtf')) {
+							return 'layui-icon layui-icon-file txt-icon';
+						} else {
+							return 'layui-icon layui-icon-file default-icon';
+						}
+					},
+					// 获取文件名
+					getFileName(fileUrl) {
+						if (!fileUrl) return '';
+						const parts = fileUrl.split('/');
+						return parts[parts.length - 1];
+					},
+					// 删除文件
+					deleteFile() {
+						if (confirm('确定要删除这个文件吗？')) {
+							this.detail.jianli = '';
+							layer.msg('文件已删除');
+						}
+					},
+					updateTap(tablename, data){
+						return new Promise((resolve) => {
+							updateFun(tablename, data, (res) => {
+								if(res&&res.code==0){
+									console.log("更新成功")
+									resolve(res)
+								}
+							})
+						})
+						
+					},
+					onConfirmTap(){
+						addFun("qiuzhizhexinxi", this.detail, (res) => {
+							if(res&&res.code==0){
+								alert("提交成功")
+							}
+						})
+					},
+
+
+					getDetail(tablename, id) {
+						return new Promise((resolve) => {
+						goodsInfo(tablename, id, (res) => {
+							this.detail = res.data
+							resolve(res)
+						})
+						})
+					}
+				}
+			})
+			$(function(){
+
+
+
+
+
+
+
+
+
+
+				layui.use('upload', function(){
+					var $ = layui.jquery
+					,upload = layui.upload;
+					//普通图片上传
+					var uploadInst = upload.render({
+						elem: '#zhaopianupload-img'
+						,url: baseurl+"file/upload" //改成您自己的上传接口
+						,headers: {
+							Token: getStorage("Token")
+						}
+						,before: function(obj){
+						  //预读本地文件示例，不支持ie8
+						  obj.preview(function(index, file, result){
+							$('#zhaopianimg-temp').attr('src', result); //图片链接（base64）
+						  });
+						}
+						,done: function(res){
+						  //如果上传失败
+						  if(res.code > 0){
+							return layer.msg('上传失败');
+						  }else{
+							  app.detail.zhaopian = baseurl+"/upload/"+res.file
+							  return layer.msg('上传成功');
+						  }
+						  //上传成功
+						}
+					})
+				});
+
+
+
+
+
+
+				layui.use('upload', function(){
+					var $ = layui.jquery
+					,upload = layui.upload;
+					//指定允许上传的文件类型
+					upload.render({
+					  elem: '#jianliupload-file'
+					  ,url: baseurl+"file/upload" //改成您自己的上传接口
+					  ,headers: {
+						Token: getStorage("Token")
+					  }
+					  ,accept: 'file' //普通文件
+					  ,exts: 'pdf|doc|docx|txt|rtf' //只允许上传这些格式的文件
+					  ,size: 10240 //限制文件大小，单位 KB，这里限制为 10MB
+					  ,before: function(obj){
+						layer.load(); //上传loading
+					  }
+					  ,done: function(res){
+						layer.closeAll('loading'); //关闭loading
+						//如果上传失败
+						if(res.code > 0){
+							return layer.msg('上传失败：' + (res.msg || '未知错误'));
+						}else{
+							app.detail.jianli = baseurl+"upload/"+res.file
+							return layer.msg('上传成功');
+						}
+					  }
+					  ,error: function(){
+						layer.closeAll('loading'); //关闭loading
+						return layer.msg('上传异常，请重试');
+					  }
+					});
+				});
+
+
+
+
+
+
+
+
+				layui.use('layedit', function(){
+				  var layedit = layui.layedit;
+				  layedit.set({
+					  uploadImage: {
+						url: baseurl+"file/upload" //接口url
+						,headers: {
+							Token: getStorage("Token")
+						}
+						,type: 'post' //默认post
+					  }
+					});
+				  var index = layedit.build('text-editor'); //建立编辑器
+				  $("#btn-confirm").on("click", function(){
+						app.detail.gerenjibenqingkuang = layedit.getContent(index)
+						alert("编辑成功")
+				  })
+				});
+				layui.use(['form','layedit'], function(){
+					var form = layui.form,
+						layedit = layui.layedit,
+						$ = layui.jquery,
+						layer = layui.layer;
+				        
+					form.on('select(xueli)', function(data){
+						app.detail.xueli = data.value
+					});
+					form.on('select(gangweileibie)', function(data){
+						app.detail.gangweileibie = data.value
+					});
+				});
+			});
+		</script>
+	</body>
+</html>

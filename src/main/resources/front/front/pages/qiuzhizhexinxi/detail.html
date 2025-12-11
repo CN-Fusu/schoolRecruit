@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>详情</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&display=swap"
+		 rel="stylesheet">
+		<link rel="shortcut icon" type="image/x-icon" href="../../assetsimages/x-icon/agricul.png">
+		<link rel="stylesheet" href="../../assets/css/relys/animate.css">
+		<link rel="stylesheet" href="../../assets/css/relys/bootstrap.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/all.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/icofont.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/lightcase.css">
+		<link rel="stylesheet" href="../../assets/css/relys/swiper.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/style.css">
+		<style type="text/css">
+			.shop-thumb {
+				height: 0;
+				padding-top: 100%;
+				position: relative;
+				overflow: hidden;
+			}
+			
+			.shop-thumb img {
+				width: 100%;
+				position: absolute;
+				top: 0;
+				object-fit: cover;
+				height: 100%;
+				left: 0;
+			}
+			.description img{
+				width: 100%;
+			}
+			
+			/* 求职者信息卡片样式 */
+			.job-info {
+				background: #f8f9fa;
+				padding: 20px;
+				border-radius: 10px;
+				margin-bottom: 20px;
+			}
+			
+			.job-info h3 {
+				color: #333;
+				margin-bottom: 15px;
+				font-size: 24px;
+				font-weight: 700;
+			}
+			
+			.info-item {
+				display: flex;
+				margin-bottom: 12px;
+				align-items: center;
+			}
+			
+			.info-label {
+				font-weight: 600;
+				color: #555;
+				min-width: 100px;
+				margin-right: 10px;
+			}
+			
+			.info-value {
+				color: #333;
+				flex: 1;
+			}
+			
+			.action-buttons {
+				display: flex;
+				gap: 15px;
+				margin-top: 20px;
+			}
+			
+			.btn-download {
+				flex: 1;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				color: white;
+				border: none;
+				padding: 12px 20px;
+				border-radius: 8px;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+			}
+			
+			.btn-download:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+			}
+			
+			.btn-download:disabled {
+				background: #ccc;
+				cursor: not-allowed;
+				box-shadow: none;
+			}
+			
+			.btn-interview {
+				flex: 1;
+				background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+				color: white;
+				border: none;
+				padding: 12px 20px;
+				border-radius: 8px;
+				font-size: 16px;
+				font-weight: 600;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
+			}
+			
+			.btn-interview:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 6px 20px rgba(56, 239, 125, 0.4);
+			}
+			
+			.btn-interview:disabled {
+				background: #ccc;
+				cursor: not-allowed;
+				box-shadow: none;
+			}
+			
+			.no-resume {
+				color: #999;
+				font-size: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- Page Header Section Start Here -->
+			<section class="page-header bg_img padding-tb">
+				<div class="overlay"></div>
+				<div class="container">
+					<div class="page-header-content-area">
+						<h4 class="ph-title">求职者信息详情</h4>
+						<ul class="agri-ul">
+							<li><a href="../../index.html">首页</a></li>
+							<li><a class="active">求职者信息详情</a></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<!-- Page Header Section Ending Here -->
+			<!-- Shop Page Section start here -->
+			<section class="shop-single padding-tb">
+				<div class="container">
+					<div class="row justify-content-center">
+						<div class="col-lg-10 col-12 sticky-widget">
+							<div class="product-details">
+								<div class="row">
+									<div class="col-md-6 col-12">
+									    <div class="product-thumb">
+									        <div class="swiper-container gallery-top">
+									            <div class="swiper-wrapper">
+									                <div class="swiper-slide" v-for="(item, i) in swiperList" :key="i">
+									                    <div class="shop-item">
+									                        <div class="shop-thumb">
+									                            <img :src="item" alt="shop-single">
+									                        </div>
+									                    </div>
+									                </div>
+									            </div>
+									            <div class="shop-navigation d-flex flex-wrap">
+									                <div class="shop-nav shop-slider-prev"><i class="icofont-simple-left"></i></div>
+									                <div class="shop-nav shop-slider-next"><i class="icofont-simple-right"></i></div>
+									            </div>
+									        </div>
+									    </div>
+									</div>
+									<div class="col-md-6 col-12">
+										<div class="post-content" v-if="detail">
+											<div class="job-info">
+												<h3>{{detail.xingming}}</h3>
+												
+												<div class="info-item">
+													<span class="info-label">用户名：</span>
+													<span class="info-value">{{detail.yonghuming}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">性别：</span>
+													<span class="info-value">{{detail.xingbie}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">电话：</span>
+													<span class="info-value">{{detail.dianhua}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">学历：</span>
+													<span class="info-value">{{detail.xueli}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">岗位类别：</span>
+													<span class="info-value">{{detail.gangweileibie}}</span>
+												</div>
+												
+												<div class="info-item">
+													<span class="info-label">工作经历：</span>
+													<span class="info-value">{{detail.gongzuojingli}}</span>
+												</div>
+											</div>
+
+											<div class="action-buttons">
+												<!-- 企业用户显示两个按钮 -->
+												<template v-if="isCompany">
+													<button v-if="detail.jianli" @click="download(`${detail.jianli}`)" class="btn-download">下载附件简历</button>
+													<span v-else class="no-resume">暂无简历</span>
+													<button @click="inviteInterview" class="btn-interview" :disabled="hasInterview">
+														{{ hasInterview ? '已邀请面试' : '邀请面试' }}
+													</button>
+												</template>
+												<!-- 非企业用户只显示下载按钮 -->
+												<template v-else>
+													<button v-if="detail.jianli" @click="download(`${detail.jianli}`)" class="btn-download" style="width: 100%;">下载附件简历</button>
+													<span v-else class="no-resume">暂无简历</span>
+												</template>
+											</div>
+												
+												<!-- 面试邀请弹窗 -->
+												<div v-if="showInterviewDialog" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; justify-content: center;" @click.self="showInterviewDialog = false">
+													<div style="background: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+														<h3 style="margin-top: 0; color: #333;">邀请面试 - {{ detail.xingming }}</h3>
+														<form @submit.prevent="submitInterview">
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">职位名称 *</label>
+																<input v-model="interviewForm.jobTitle" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" placeholder="请输入职位名称">
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">面试类型 *</label>
+																<select v-model="interviewForm.interviewType" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+																	<option value="">请选择</option>
+																	<option value="现场面试">现场面试</option>
+																	<option value="视频面试">视频面试</option>
+																	<option value="电话面试">电话面试</option>
+																</select>
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">面试时间 *</label>
+																<input v-model="interviewForm.interviewDate" type="datetime-local" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">面试地点 *</label>
+																<input v-model="interviewForm.interviewLocation" required style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" placeholder="面试地点或视频会议链接">
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">面试官</label>
+																<input v-model="interviewForm.interviewer" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" placeholder="面试官姓名">
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">联系电话</label>
+																<input v-model="interviewForm.contactPhone" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" placeholder="联系电话">
+															</div>
+															<div style="margin-bottom: 15px;">
+																<label style="display: block; margin-bottom: 5px; color: #666;">备注</label>
+																<textarea v-model="interviewForm.interviewNotes" rows="3" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;" placeholder="其他说明"></textarea>
+															</div>
+															<div style="display: flex; gap: 10px; justify-content: flex-end;">
+																<button type="button" @click="showInterviewDialog = false" style="padding: 10px 20px; background: #ccc; border: none; border-radius: 4px; cursor: pointer;">取消</button>
+																<button type="submit" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">发送邀请</button>
+															</div>
+														</form>
+													</div>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="review">
+								<ul class="agri-ul review-nav">
+									<li class="desc active" data-target="description-show">详情</li>							
+									<li :class="['rev', !hsdetail?'active':'']" data-target="review-content-show">评论 {{comments.length}}</li>
+								</ul>
+								<div :class="['review-content', hsdetail?'description-show':'review-content-show']">
+									<div class="description" v-html="detail.gerenjibenqingkuang"></div>
+									<div class="review-showing">
+									    <ul class="agri-ul content">
+									        <li v-for="(item, i) in comments" :key="i">
+									            <div class="post-thumb">
+									                <img src="../../assets/images/author.jpg" alt="shop">
+									            </div>
+									            <div class="post-content">
+									                <div class="entry-meta">
+									                    <div class="posted-on">
+									                        <a>******</a>
+									                    </div>
+									                </div>
+									                <div class="entry-content">
+									                    <p>{{item.content}}</p>
+									                </div>
+									            </div>
+									        </li>
+									    </ul>
+									    <div class="client-review">
+									        <div class="review-form">
+									            <div class="review-title">
+									                <h5>您的评论</h5>
+									            </div>
+									            <form @submit.prevent="onCommentTap" class="row">
+									                <div class="col-md-12 col-12">
+									                    <textarea v-model="comment" rows="8" placeholder="请填写评论"></textarea>
+									                </div>
+									                <div class="col-12">
+									                    <button class="defult-btn" type="submit">提交</button>
+									                </div>
+									            </form>
+									        </div>
+									    </div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+		<script src="../../assets/js/relys/jquery.js"></script>
+		<script src="../../assets/js/relys/fontawesome.min.js"></script>
+		<script src="../../assets/js/relys/waypoints.min.js"></script>
+		<script src="../../assets/js/relys/bootstrap.min.js"></script>
+		<script src="../../assets/js/relys/wow.min.js"></script>
+		<script src="../../assets/js/relys/jquery.countdown.min.js"></script>
+		<script src="../../assets/js/relys/jquery.counterup.min.js"></script>
+		<script src="../../assets/js/relys/isotope.pkgd.min.js"></script>
+		<script src="../../assets/js/relys/lightcase.js"></script>
+		<script src="../../assets/js/relys/vue.js"></script>
+		<script src="../../assets/js/api/api.js"></script>
+		<script src="../../assets/js/api/tplist.js"></script>
+		<script src="../../assets/js/api/shop-cart.js"></script>
+		<script src="../../assets/js/api/defaultuser.js"></script>
+		<script src="../../assets/js/relys/utils.js"></script>
+		<div id="script"></div>
+	</body>
+	<script type="text/javascript">
+			var app = new Vue({
+				el: "#app",
+				data: {
+					id: "",
+					buynum: 1,
+					detail: null,
+					swiperList: [],
+					curImg: '',
+					hsdetail: false,
+					comments: [],
+					comment: "",
+					buttons: [],
+					showInterviewDialog: false,
+					hasInterview: false,
+					interviewForm: {
+						jobTitle: '',
+						interviewType: '',
+						interviewDate: '',
+						interviewLocation: '',
+						interviewer: '',
+						contactPhone: '',
+						interviewNotes: ''
+					}
+				},
+				computed: {
+					// 判断是否为企业用户
+					isCompany() {
+						const sessionTable = localStorage.getItem('sessionTable') || sessionStorage.getItem('sessionTable');
+						console.log('当前用户表:', sessionTable);
+						return sessionTable === 'qiyexinxi';
+					}
+				},
+				async created() {
+					var frontmenus = JSON.parse(localStorage.getItem("daohangmenus"))
+					if(typeof frontmenus == "object"){
+						frontmenus.forEach(item => {
+							if(item.menutable == "qiuzhizhexinxi"){
+								this.buttons = item.buttons
+							}
+						})
+					}
+					var id = getParam('id')
+					this.id = id
+					
+					this.hsdetail = true
+
+					await this.getDetail(id)
+					this.getComments()
+					
+					// 检查是否已经邀请过面试
+					if (this.isCompany) {
+						this.checkHasInterview()
+					}
+					var scripts = [
+						"../../assets/js/relys/swiper.min.js",
+						"../../assets/js/relys/functions.js"
+					]
+					setTimeout(() => {
+						scripts.forEach(ele => {
+							var new_element=document.createElement("script");
+							new_element.setAttribute("type","text/javascript");
+							new_element.setAttribute("src",ele);// 在这里引入了a.js
+							$('#script').append(new_element);
+						})
+					}, 500)
+				},
+				methods: {
+					download(fileUrl){
+						if (!fileUrl) {
+							alert('暂无简历文件');
+							return;
+						}
+						
+						try {
+							// 处理文件URL，提取实际的文件名
+							let fileName = '';
+							
+							if (fileUrl.includes('|')) {
+								// 格式: http://xxx/upload/file.pdf|original_name.pdf
+								const parts = fileUrl.split('|');
+								fileName = parts[1] || parts[0].split('/').pop();
+							} else {
+								// 直接从URL提取文件名
+								fileName = fileUrl.split('/').pop();
+							}
+							
+							// URL编码文件名以处理特殊字符
+							const encodedFileName = encodeURIComponent(fileName);
+							
+							// 构建正确的下载URL
+							const downloadUrl = `${baseurl}file/download?fileName=${encodedFileName}`;
+							
+							console.log('下载简历:', fileName, '-> 编码后URL:', downloadUrl);
+							
+							// 创建一个临时的a标签来触发下载
+							const link = document.createElement('a');
+							link.href = downloadUrl;
+							link.download = fileName;
+							
+							// 触发下载
+							document.body.appendChild(link);
+							link.click();
+							document.body.removeChild(link);
+						} catch (error) {
+							console.error('下载失败:', error);
+							alert('下载失败，请稍后再试');
+						}
+					},
+					// 检查是否已邀请过面试
+					checkHasInterview() {
+						const adminName = localStorage.getItem('adminName') || sessionStorage.getItem('adminName');
+						if (!adminName || !this.detail) return;
+						
+						// 调用后端API检查是否已存在面试记录
+						fetch(`${baseurl}interview_schedules/list?page=1&limit=1&yonghuming=${this.detail.yonghuming}&qiyebianhao=${adminName}`)
+							.then(res => res.json())
+							.then(data => {
+								if (data && data.code === 0 && data.page && data.page.totalCount > 0) {
+									this.hasInterview = true;
+								}
+							})
+							.catch(err => {
+								console.error('检查面试记录失败:', err);
+							});
+					},
+					
+					// 邀请面试
+					inviteInterview() {
+						if (!this.isCompany) {
+							alert('只有企业用户才能邀请面试');
+							return;
+						}
+						
+						if (this.hasInterview) {
+							alert('您已经邀请过该求职者面试了');
+							return;
+						}
+						
+						// 获取当前企业用户信息
+						const adminName = localStorage.getItem('adminName') || sessionStorage.getItem('adminName');
+						const userid = localStorage.getItem('userid') || sessionStorage.getItem('userid');
+						
+						if (!adminName || !userid) {
+							alert('请先登录');
+							window.location.href = '../../pages/login/login.html';
+							return;
+						}
+						
+						// 初始化表单，填充职位信息
+						this.interviewForm.jobTitle = this.detail.gangweileibie || '';
+						
+						// 显示弹窗
+						this.showInterviewDialog = true;
+					},
+					
+					// 提交面试邀请
+					submitInterview() {
+						const adminName = localStorage.getItem('adminName') || sessionStorage.getItem('adminName');
+						
+						// 构建面试数据
+						const interviewData = {
+							yonghuming: this.detail.yonghuming,
+							xingming: this.detail.xingming,
+							qiyebianhao: adminName,
+							jobTitle: this.interviewForm.jobTitle,
+							interviewType: this.interviewForm.interviewType,
+							interviewDate: this.interviewForm.interviewDate.replace('T', ' ') + ':00',
+							interviewLocation: this.interviewForm.interviewLocation,
+							interviewer: this.interviewForm.interviewer,
+							contactPhone: this.interviewForm.contactPhone,
+							interviewNotes: this.interviewForm.interviewNotes,
+							status: '待面试'
+						};
+						
+						console.log('提交面试邀请:', interviewData);
+						
+						// 调用后端API保存
+						fetch(`${baseurl}interview_schedules/save`, {
+							method: 'POST',
+							headers: {
+								'Content-Type': 'application/json',
+								'Token': localStorage.getItem('Token')
+							},
+							body: JSON.stringify(interviewData)
+						})
+						.then(res => res.json())
+						.then(data => {
+							if (data && data.code === 0) {
+								alert('面试邀请发送成功！');
+								this.showInterviewDialog = false;
+								this.hasInterview = true;
+								
+								// 重置表单
+								this.interviewForm = {
+									jobTitle: '',
+									interviewType: '',
+									interviewDate: '',
+									interviewLocation: '',
+									interviewer: '',
+									contactPhone: '',
+									interviewNotes: ''
+								};
+							} else {
+								alert('发送失败：' + (data.msg || '未知错误'));
+							}
+						})
+						.catch(err => {
+							console.error('发送面试邀请失败:', err);
+							alert('发送失败，请稍后再试');
+						});
+					},
+					buynumDec(){
+						if(this.buynum!=1){
+							this.buynum--
+						}
+					},
+					buynumInc(){
+						this.buynum++
+					},
+					getSession(){
+						return new Promise((resolve) => {
+							var tablename = localStorage.getItem("sessionTable")
+							session(`${tablename}`, (data) => {
+								if(data&&data.code==0){
+									resolve(data.data)
+								}
+							})
+						})
+					},
+					addCart(){
+						var _this = this;
+						console.log(localStorage.getItem(`cart${this.detail.id}`));
+						if (localStorage.getItem(`cart${this.detail.id}`)) {
+							alert('该商品已添加到购物车')
+							return
+						}
+						cartSave({
+							tablename: 'qiuzhizhexinxi',
+							goodid: this.detail.id,
+							goodname: this.detail.xingming,
+							picture: this.swiperList[0],
+							buynumber: this.buynum,
+							price: this.detail.price,
+							discountprice: this.detail.price
+						}, function(res) {
+							localStorage.setItem(`cart${_this.detail.id}`, true);
+							alert('添加到购物车成功')
+						});
+					},
+					onBuyTap() {
+						let orderGoods = [];
+						// 跳转到下单页面,需要购买的数据保存在缓存
+						localStorage.setItem('orderGoods', JSON.stringify([{
+							tablename: 'qiuzhizhexinxi',
+							goodid: this.detail.id,
+							goodname: this.detail.xingming,
+							picture: this.swiperList[0],
+							buynumber: this.buynum,
+							price: this.detail.price,
+							discountprice: this.detail.price
+						}]))
+						// 跳转到支付页面
+						window.location.href = '../order/confirm-order.html';
+					},
+					
+					getDetail(id){
+						return new Promise((resolve) => {
+							goodsInfo('qiuzhizhexinxi',id, (res) => {
+								this.detail = res.data
+								this.$nextTick(() => {
+									
+									this.swiperList = []
+									var arr = this.detail.zhaopian.split(',')
+									arr.forEach(item => {
+										// 去除文件名部分，构建完整URL
+										let fileName = item.split('|')[0].trim()
+										let fullUrl = fileName.startsWith('http') ? fileName : baseurl + 'upload/' + fileName
+										this.swiperList.push(fullUrl)
+									})
+									this.curImg = this.swiperList[0]
+									resolve(res)
+								})
+							})
+						})
+					},
+					onThumbsUp(type){
+						thumbsUp("qiuzhizhexinxi", this.detail.id, type, (res) => {
+							if(res&&res.code==0){
+								if(type==1){
+									alert("点赞成功")
+									this.getDetail(this.id)
+								}else{
+									alert("踩成功")
+									this.getDetail(this.id)
+								}
+							}
+						})
+					},
+					getComments(){
+						commentList("qiuzhizhexinxi", this.detail.id, (res) => {
+							if(res&&res.code==0){
+								this.comments = res.data.list
+							}
+						})
+					},
+
+					async onCommentTap(){
+						var user = await this.getSession()
+						if(user){
+							var data = {
+								refid: this.detail.id,
+								content: this.comment,
+								userid: user.id 
+							}
+							addComment("qiuzhizhexinxi", data, (res) => {
+								if(res&&res.code==0){
+									alert("评论成功")
+									this.getComments()
+								}
+							})
+						}else{
+							alert("评论失败")
+						}
+					},
+				}
+			})
+	</script>
+</html>

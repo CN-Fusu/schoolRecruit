@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>列表</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i&display=swap"
+		 rel="stylesheet">
+		<link rel="shortcut icon" type="image/x-icon" href="../../assetsimages/x-icon/agricul.png">
+		<link rel="stylesheet" href="../../assets/css/relys/animate.css">
+		<link rel="stylesheet" href="../../assets/css/relys/bootstrap.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/all.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/icofont.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/lightcase.css">
+		<link rel="stylesheet" href="../../assets/css/relys/swiper.min.css">
+		<link rel="stylesheet" href="../../assets/css/relys/style.css">
+		<style type="text/css">
+			.img-box {
+				width: 100%;
+				height: 0;
+				padding-top: 60%;
+				position: relative;
+				overflow: hidden;
+				border-radius: 8px;
+			}
+
+			.img-box img {
+				width: 100%;
+				position: absolute;
+				top: 0;
+				object-fit: cover;
+				height: 100%;
+				transition: transform 0.3s ease;
+			}
+			
+			.product-item {
+				border: 1px solid #e0e0e0;
+				border-radius: 10px;
+				overflow: hidden;
+				margin-bottom: 30px;
+				transition: all 0.3s ease;
+				cursor: pointer;
+				background: white;
+				box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+			}
+			
+			.product-item:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+			}
+			
+			.product-item:hover .img-box img {
+				transform: scale(1.05);
+			}
+			
+			.product-content {
+				padding: 20px;
+			}
+			
+			.product-content h5 {
+				font-size: 18px;
+				font-weight: 600;
+				margin-bottom: 10px;
+				color: #333;
+				line-height: 1.4;
+				height: 50px;
+				overflow: hidden;
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+			}
+			
+			.news-date {
+				color: #888;
+				font-size: 14px;
+				margin-bottom: 10px;
+			}
+			
+			.news-excerpt {
+				color: #666;
+				font-size: 14px;
+				line-height: 1.6;
+				margin-bottom: 15px;
+				height: 60px;
+				overflow: hidden;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+			}
+			
+			.text-btn .read-more {
+				color: #007bff;
+				text-decoration: none;
+				font-weight: 500;
+				font-size: 14px;
+				transition: color 0.3s ease;
+			}
+			
+			.text-btn .read-more:hover {
+				color: #0056b3;
+				text-decoration: underline;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="app">
+			<!-- Page Header Section Start Here -->
+			<section class="page-header bg_img padding-tb">
+				<div class="overlay"></div>
+				<div class="container">
+					<div class="page-header-content-area">
+						<h4 class="ph-title">新闻资讯列表</h4>
+						<ul class="agri-ul">
+							<li><a href="../../index.html">首页</a></li>
+							<li><a class="active">新闻资讯列表</a></li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<!-- Page Header Section Ending Here -->
+			<!-- shop page Section Start Here -->
+			<div class="shop-page padding-tb">
+				<div class="container">
+					<div class="section-wrapper">
+						<div class="row justify-content-center">
+							<div :class="group?'col-lg-9 col-12':'col-lg-12 col-12'">
+								<article>
+									<div class="shop-product-wrap grids row justify-content-center"style="justify-content: flex-start!important;">
+										<div class="col-lg-4 col-md-6 col-12" v-for="(item, i) in list" :key="i">
+											<div class="product-item" @click="onPageTap(`./detail.html?id=${item.id}`)">
+												<div class="product-thumb">
+													<div class="img-box">
+														<img :src="item.picture" :alt="item.title" />
+													</div>
+												</div>
+												<div class="product-content">
+													<h5>{{item.title}}</h5>
+													<p class="news-date">{{formatDate(item.addtime)}}</p>
+													<div class="news-excerpt">{{getExcerpt(item.content)}}</div>
+													<div class="text-btn">
+														<a class="read-more" @click.stop="onPageTap(`./detail.html?id=${item.id}`)">阅读更多</a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="paginations">
+										<ul class="agri-ul d-flex flex-wrap justify-content-center" id="paginator">
+										</ul>
+									</div>
+								</article>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- shop page Section ENding Here -->
+		</div>
+		<script src="../../assets/js/relys/jquery.js"></script>
+		<script src="../../assets/js/relys/fontawesome.min.js"></script>
+		<script src="../../assets/js/relys/bootstrap.min.js"></script>
+		<script src="../../assets/js/relys/vue.js"></script>
+		<script src="../../assets/js/api/api.js"></script>
+		<script src="../../assets/js/api/tplist.js"></script>
+		<script src="../../assets/js/relys/utils.js"></script>
+		<script src="../../assets/js/relys/jq-paginator.min.js"></script>
+		<div id="script"></div>
+	</body>
+	<script type="text/javascript">
+		var app = new Vue({
+			el: "#app",
+			data: {
+				group: false,
+				first: true,
+				list: [],
+				page: {
+					page: 1,
+					limit: 16,
+					total: 0
+				},
+				searchname: '',
+				searchval: '',
+			},
+			methods: {
+				onPageTap(url) {
+					window.location.href = url;
+				},
+				formatDate(dateStr) {
+					if (!dateStr) return '';
+					const date = new Date(dateStr);
+					return date.getFullYear() + '-' + 
+						   String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+						   String(date.getDate()).padStart(2, '0');
+				},
+				getExcerpt(content) {
+					if (!content) return '';
+					// 移除HTML标签
+					const text = content.replace(/<[^>]*>/g, '');
+					// 截取前100个字符
+					return text.length > 100 ? text.substring(0, 100) + '...' : text;
+				},
+				getList(searchname, searchval) {
+					return new Promise((resolve) => {
+						goodsList('news',this.page.page, this.page.limit, searchname, searchval, (res) => {
+							if (res.code == 0) {
+									this.list = res.data.list
+									resolve(res.data)
+							}
+						})
+					})
+				},
+				pageFun(data){
+					var that = this
+					$('#paginator').jqPaginator({
+						totalPages: data.totalPage,
+						visiblePages: 7,
+						currentPage: that.page.page,
+						prev: '<li class="d-none d-sm-block"><a href="javascript: pageFun()">&lt;</a></li>',
+						next: '<li class="d-none d-sm-block"><a href="javascript: pageFun()">&gt;</a></li>',
+						page: `<li class="d-none d-sm-block"><a href="javascript: pageFun()">{{page}}</a></li>`,
+						onPageChange: function(num, type) {
+							that.page.page = num
+						}
+					});
+				}
+			},
+			async created() {
+				setTimeout(() => {
+					var scripts = [
+						'../../assets/js/relys/wow.min.js',
+						'../../assets/js/relys/swiper.min.js',
+						'../../assets/js/relys/jquery.countdown.min.js',
+						'../../assets/js/relys/jquery.counterup.min.js',
+						'../../assets/js/relys/isotope.pkgd.min.js',
+						'../../assets/js/relys/lightcase.js',
+						'../../assets/js/relys/functions.js',
+					]
+					scripts.forEach(ele => {
+						var new_element = document.createElement("script");
+						new_element.setAttribute("type", "text/javascript");
+						new_element.setAttribute("src", ele); // 在这里引入了a.js
+						$('#script').append(new_element);
+						})
+					}, 500)
+				var search = getParam('search')
+				if(search){
+					this.searchname = searchname
+					this.searchval = search
+				}
+				var res = await this.getList(this.searchname, this.searchval)
+				this.pageFun(res)
+			}
+		})
+
+		function onPageTap(url) {
+			window.location.href = url;
+		}
+		
+		function pageFun(){
+			app.getList(false, false)
+		}
+	</script>
+</html>
